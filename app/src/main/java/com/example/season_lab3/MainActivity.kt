@@ -21,6 +21,11 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.season_lab3.ui.theme.Season_Lab3Theme
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.width
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.layout.ContentScale
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -122,13 +127,14 @@ fun MainScreen() {
 }
 
 fun calculateSeason(input: String): String {
-    val number = input
+    val number = input.trim()
 
     return when (number) {
         "1" -> "Зима"
         "2" -> "Весна"
         "3" -> "Лето"
         "4" -> "Осень"
+        "Image" -> "Картинка!"
         else -> "Ошибка! Введите число от 1 до 4."
     }
 }
