@@ -35,9 +35,51 @@ class MainActivity : ComponentActivity() {
 }
 
 @Composable
-fun MainScreen(){
+fun MainScreen() {
+    var number by remember { mutableStateOf("") }
+    var result by remember { mutableStateOf("Здесь появится результат") }
 
+    Surface(
+        modifier = Modifier.fillMaxSize(),
+        color = Color(0xFFF4F5F8)
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .verticalScroll(rememberScrollState())
+                .padding(20.dp),
+            verticalArrangement = Arrangement.spacedBy(20.dp)
+        ) {
+            Text(
+                text = "Времена года",
+                fontSize = 26.sp,
+                fontWeight = FontWeight.Bold,
+                color = Color(0xFF263238)
+            )
+
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .background(Color.White, RoundedCornerShape(12.dp))
+                    .padding(16.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp)
+            ) {
+                Text(
+                    text = "Вариант 6",
+                    fontSize = 20.sp,
+                    fontWeight = FontWeight.Bold
+                )
+
+                Text(
+                    text = "Введите номер времени года:",
+                    fontSize = 15.sp,
+                    lineHeight = 24.sp
+                )
+            }
+        }
+    }
 }
+
 
 @Preview(showBackground = true)
 @Composable
