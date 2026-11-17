@@ -76,6 +76,23 @@ fun MainScreen() {
                     lineHeight = 24.sp
                 )
             }
+
+            OutlinedTextField(
+                value = number,
+                onValueChange = { number = it },
+                label = { Text("Номер времени года") },
+                modifier = Modifier.fillMaxWidth(),
+                singleLine = true
+            )
+
+            Button(
+                onClick = {
+                    result = "Result"
+                },
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Text("Определить время года")
+            }
         }
     }
 }
