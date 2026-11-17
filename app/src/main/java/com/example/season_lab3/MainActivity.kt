@@ -93,6 +93,30 @@ fun MainScreen() {
             ) {
                 Text("Определить время года")
             }
+
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .background(
+                        Color(0xFFE3F2FD),
+                        RoundedCornerShape(12.dp)
+                    )
+                    .padding(16.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                Text(
+                    text = "Результат",
+                    fontSize = 18.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = Color(0xFF1565C0)
+                )
+
+                Text(
+                    text = result,
+                    fontSize = 17.sp,
+                    color = Color(0xFF263238)
+                )
+            }
         }
     }
 }
@@ -105,7 +129,6 @@ fun calculateSeason(input: String): String {
         "2" -> "Весна"
         "3" -> "Лето"
         "4" -> "Осень"
-        "Hello" -> "world!"
         else -> "Ошибка! Введите число от 1 до 4."
     }
 }
