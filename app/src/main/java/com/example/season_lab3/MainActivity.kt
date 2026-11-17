@@ -87,13 +87,26 @@ fun MainScreen() {
 
             Button(
                 onClick = {
-                    result = "Result"
+                    result = calculateSeason(number)
                 },
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Text("Определить время года")
             }
         }
+    }
+}
+
+fun calculateSeason(input: String): String {
+    val number = input
+
+    return when (number) {
+        "1" -> "Зима"
+        "2" -> "Весна"
+        "3" -> "Лето"
+        "4" -> "Осень"
+        "Hello" -> "world!"
+        else -> "Ошибка! Введите число от 1 до 4."
     }
 }
 
